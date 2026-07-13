@@ -1,0 +1,14 @@
+# Local Plutonium binary (download from plutonium.pw)
+plutonium.exe
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Nucleus / local scratch
+*.log
+.temp/
+tmp/
