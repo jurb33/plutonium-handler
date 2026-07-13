@@ -15,9 +15,12 @@ Source: `Call of Duty Black Ops 2 Plutonium Zombies.js`
 
 ## Install the handler
 
+**If you already have a BO2 Zombies handler installed, remove it first.** Nucleus will not overwrite an existing handler properly when you import the `.nc`. Delete the old handler, then install this one.
+
 1. In Nucleus: **Game handlers** → import / open the `.nc` from this folder  
    (or copy `Call of Duty Black Ops 2 Plutonium Zombies.js` into your Nucleus `handlers` folder).
-2. Add the game in Nucleus by selecting Call of Duty: Black Ops II's **`t6zm.exe`**.  
+2. When Nucleus shows **“Select which game to add”**, choose **Call of Duty Black Ops 2 Plutonium Zombies** — not the plain **Call of Duty Black Ops 2 Zombies** entry.
+3. Add the game in Nucleus by selecting Call of Duty: Black Ops II's **`t6zm.exe`**.  
    The handler finds Plutonium under `%LOCALAPPDATA%\Plutonium` automatically and launches through `plutonium-bootstrapper-win32.exe` (that is the real process).
 
 ## Handler options
