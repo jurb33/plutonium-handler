@@ -1,27 +1,29 @@
-# LAN — BO2 Zombies (Plutonium)
+# LAN — BO1 & BO2 Zombies (Plutonium)
 
-Splitscreen / local multiplayer through Plutonium in **LAN mode** (`-lan`), with controller aim assist.
+Splitscreen / local multiplayer through Plutonium in **LAN mode** (`-lan`), with controller aim assist. Same handler flow for both games — only the package, Steam exe, and in-game menu path differ.
 
-Package: `Call of Duty Black Ops 2 Plutonium Zombies.nc`  
-Source: `Call of Duty Black Ops 2 Plutonium Zombies.js`
+| Game | Package | Source | Steam exe |
+|------|---------|--------|-----------|
+| BO2 Zombies | `Call of Duty Black Ops 2 Plutonium Zombies.nc` | `Call of Duty Black Ops 2 Plutonium Zombies.js` | `t6zm.exe` |
+| BO1 Zombies | `Call of Duty Black Ops 1 Plutonium Zombies.nc` | `Call of Duty Black Ops 1 Plutonium Zombies.js` | `BlackOps.exe` |
 
 ## What you need
 
 1. **Nucleus Co-op**
-2. **Steam Black Ops II** (for assets — add the game via `t6zm.exe` under the Steam BO2 folder)
-3. **Plutonium** installed from [plutonium.pw](https://plutonium.pw), launcher run once so this exists:
+2. **Steam Black Ops II** and/or **Black Ops** (for assets — add the game via the Steam exe above)
+3. **Plutonium** installed from [plutonium.pw](https://plutonium.pw), launcher run once for that game so this exists:
 
    `%LOCALAPPDATA%\Plutonium\`
 
 ## Install the handler
 
-**If you already have a BO2 Zombies handler installed, remove it first.** Nucleus will not overwrite an existing handler properly when you import the `.nc`. Delete the old handler, then install this one.
+**If you already have a Zombies handler installed for that game, remove it first.** Nucleus will not overwrite an existing handler properly when you import the `.nc`. Delete the old handler, then install this one.
 
 1. In Nucleus: **Game handlers** → import / open the `.nc` from this folder  
-   (or copy `Call of Duty Black Ops 2 Plutonium Zombies.js` into your Nucleus `handlers` folder).
-2. When Nucleus shows **“Select which game to add”**, choose **Call of Duty Black Ops 2 Plutonium Zombies** — not the plain **Call of Duty Black Ops 2 Zombies** entry.
-3. Add the game in Nucleus by selecting Call of Duty: Black Ops II's **`t6zm.exe`**.  
-   The handler finds Plutonium under `%LOCALAPPDATA%\Plutonium` automatically and launches through `plutonium-bootstrapper-win32.exe` (that is the real process).
+   (or copy the matching `.js` into your Nucleus `handlers` folder).
+2. When Nucleus shows **“Select which game to add”**, choose the **Plutonium Zombies** entry for your game — not the plain Zombies handler.
+3. Add the game in Nucleus by selecting the Steam exe from the table above (`t6zm.exe` for BO2, `BlackOps.exe` for BO1).  
+   The handler finds Plutonium under `%LOCALAPPDATA%\Plutonium` automatically and launches through `plutonium-bootstrapper-win32.exe` (that is the real process). BO1 passes `t5sp` rather than a dedicated zombies binary to the bootstrapper — confirmed working.
 
 ## Handler options
 
@@ -40,7 +42,7 @@ Leave **Single-PC join helpers?** on **Yes**.
 
 1. Start Nucleus with the number of players you want (max 4).
 2. Launch instance 1 and **wait until it finishes resizing** — the Windows program border should disappear.
-3. In game: **Play Online** → **Custom Games**.
+3. In game: **Play Online** → **Custom Games** (BO2), or **Zombies** → **Online** → **Custom Games** (BO1).
 4. Open a map, set **min players** to how many players you selected in Nucleus, and any other settings you want.
 5. **Begin / Start** the game on instance 1. Loading will wait for the other players.
 6. Press **OK** on the Nucleus **“Start next instance”** popup.
@@ -106,10 +108,13 @@ Written into Plutonium’s `bindings_zm.bdg` on first host launch if missing:
 
 | File | Role |
 |------|------|
-| `Call of Duty Black Ops 2 Plutonium Zombies.nc` | Nucleus package (import this) |
-| `Call of Duty Black Ops 2 Plutonium Zombies.js` | Same handler as source (source code inside .nc package) |
+| `Call of Duty Black Ops 2 Plutonium Zombies.nc` | BO2 Nucleus package (import this) |
+| `Call of Duty Black Ops 2 Plutonium Zombies.js` | BO2 handler source (also embedded in the .nc) |
+| `Call of Duty Black Ops 1 Plutonium Zombies.nc` | BO1 Nucleus package (import this) |
+| `Call of Duty Black Ops 1 Plutonium Zombies.js` | BO1 handler source (also embedded in the .nc) |
 
 ## Notes
 
 - One Plutonium account on the PC is fine for LAN.
 - Do not enable Steam emulation / Goldberg for this handler; Plutonium owns launch and LAN.
+- BO1 handler ported from **peykc**'s [plutonium-handler](https://github.com/peykc/plutonium-handler); everything else in this file applies to both games unless noted.
